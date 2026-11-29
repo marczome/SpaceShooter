@@ -209,6 +209,9 @@ MonoBehaviour:
   move: {fileID: 8092842305341903178, guid: 0b221fa41badb004281b50ba24e37647, type: 3}
   shot: {fileID: -1496280301293426834, guid: 0b221fa41badb004281b50ba24e37647, type: 3}
   bomb: {fileID: 1307825801067387443, guid: 0b221fa41badb004281b50ba24e37647, type: 3}
+  shotPrefab: {fileID: 4596065417889121055, guid: b25d889cbd2009e4f95162945ee10da9, type: 3}
+  shotPosition: {fileID: 53000234540295694}
+  fireRate: 0.2
 --- !u!1 &3409631894189257332
 GameObject:
   m_ObjectHideFlags: 0

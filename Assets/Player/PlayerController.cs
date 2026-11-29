@@ -21,10 +21,21 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private InputActionReference shot;
     [SerializeField] private InputActionReference bomb;
 
+    [Space]
+    [Header("Shot")]
+    // Prefab del disparo
+    [SerializeField] private GameObject shotPrefab;
+    // Punto desde el que sale el disparo
+    [SerializeField] private Transform shotPosition;
+    // Segundos mínimos entre disparo y disparo
+    [SerializeField] private float fireRate = 0.2f;
+
 
     private Rigidbody2D rb2D;    
     private Camera mainCamera;    
     private Vector2 rawMovement;  // Dirección que marca el jugador
+    private bool isShooting;      // ¿Está el jugador manteniendo pulsado el botón de disparo?
+    private float nextShotTime;   // Momento a partir del cual puede volver a disparar.
 
 
     // Awake: se ejecuta una sola vez al crear el objeto. Aquí obtenemos las referencias.
@@ -45,6 +56,8 @@ public class PlayerController : MonoBehaviour
         move.action.started += OnMove;
         move.action.performed += OnMove;
         move.action.canceled += OnMove;
+        shot.action.started += OnShot;
+        shot.action.canceled += OnShot;
     }
 
     // OnDisable: se ejecuta cuando el objeto se desactiva o se destruye.
@@ -58,6 +71,8 @@ public class PlayerController : MonoBehaviour
         move.action.Disable();
         shot.action.Disable();
         bomb.action.Disable();
+        shot.action.started -= OnShot;
+        shot.action.canceled -= OnShot;
     }
 
     private void FixedUpdate()
@@ -69,6 +84,18 @@ public class PlayerController : MonoBehaviour
         rb2D.MovePosition(ClampToScreen(targetPosition));
     }
 
+    // Update: se ejecuta una vez por frame. Aquí gestionamos el disparo
+    private void Update()
+    {
+        // Si mantiene pulsado y ya ha pasado el tiempo de cadencia...
+        if (isShooting && Time.time >= nextShotTime)
+        {
+            // Instantiate crea una copia del prefab en la posición indicada.
+            Instantiate(shotPrefab, shotPosition.position, Quaternion.identity);
+
+            nextShotTime = Time.time + fireRate;
+        }
+    }
 
     // Recibe una posición y la devuelve "recortada" para que no salga de lo que ve la cámara.
     private Vector2 ClampToScreen(Vector2 position)
@@ -90,14 +117,17 @@ public class PlayerController : MonoBehaviour
         return position;
     }
 
-    // ---------- CALLBACKS DE INPUT ----------
-
     // Se llama cada vez que cambia la acción Move.
-    // ctx (contexto) trae la información de la pulsación; leemos su valor como Vector2.
-    // Al soltar las teclas (canceled) llega (0,0) y la nave se detiene.
     private void OnMove(InputAction.CallbackContext ctx)
     {
         rawMovement = ctx.ReadValue<Vector2>();
+    }
+
+    // Se llama al pulsar (started) y al soltar (canceled) el botón de disparo.
+    // ReadValueAsButton devuelve true mientras esté pulsado y false al soltarlo.
+    private void OnShot(InputAction.CallbackContext ctx)
+    {
+        isShooting = ctx.ReadValueAsButton();
     }
 
 }

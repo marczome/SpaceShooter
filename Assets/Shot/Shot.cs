@@ -10,6 +10,8 @@ public class Shot : MonoBehaviour
     [SerializeField] private float speed = 15f;
     // Segundos que vive el disparo antes de destruirse solo
     [SerializeField] private float lifetime = 2f;
+    // Etiqueta de lo que este disparo puede golpear: "Enemy" para el jugador, "Player" para los enemigos.
+    [SerializeField] private string targetTag = "Enemy";
 
 
 
@@ -35,7 +37,7 @@ public class Shot : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Enemy"))
+        if (other.CompareTag(targetTag))
         {
             Destroy(gameObject);
         }

@@ -1142,6 +1142,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   enemyPrefabs:
   - {fileID: 4906745950854176846, guid: d98e6e502f372524c9befec65463a26a, type: 3}
+  - {fileID: 538626810443494723, guid: e81299557e0e39041a9eb2fac3a4fe2e, type: 3}
+  - {fileID: 4906745950854176846, guid: 97e637ff876d9524cb88f26acce0c45a, type: 3}
+  - {fileID: 4906745950854176846, guid: 71ba934fde3871246955cc17d75be4a4, type: 3}
   areaSize: {x: 17, y: 1}
   startDelay: 1
   spawnInterval: 1.5

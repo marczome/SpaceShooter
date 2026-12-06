@@ -104,6 +104,7 @@ GameObject:
   - component: {fileID: 1594888288536775708}
   - component: {fileID: 3118307234879500843}
   - component: {fileID: 2040991100114398125}
+  - component: {fileID: 1869393608363541370}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -212,6 +213,22 @@ MonoBehaviour:
   shotPrefab: {fileID: 4596065417889121055, guid: b25d889cbd2009e4f95162945ee10da9, type: 3}
   shotPosition: {fileID: 53000234540295694}
   fireRate: 0.2
+--- !u!114 &1869393608363541370
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2781258181569460226}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bd4314f18fa72c468c88d1be9474bac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  maxLives: 3
+  invulnerabilityTime: 1.5
+  blinkInterval: 0.1
+  visuals: {fileID: 4019323875325728919}
 --- !u!1 &3409631894189257332
 GameObject:
   m_ObjectHideFlags: 0

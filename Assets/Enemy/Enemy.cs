@@ -58,6 +58,8 @@ public class Enemy : MonoBehaviour
 
         if (currentHealth <= 0)
         {
+            // Avisamos al GameManager para que sume los puntos de este enemigo.
+            GameManager.Instance.AddScore(scoreValue);
             Die();
         }
     }

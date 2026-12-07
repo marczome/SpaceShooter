@@ -57,6 +57,10 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 671266422987790590, guid: d98e6e502f372524c9befec65463a26a, type: 3}
+      propertyPath: dropChance
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 671266422987790590, guid: d98e6e502f372524c9befec65463a26a, type: 3}
       propertyPath: scoreValue
       value: 300
       objectReference: {fileID: 0}

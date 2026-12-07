@@ -19,6 +19,8 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip gameOverClip;
     [SerializeField] private AudioClip victoryClip;
     [SerializeField] private AudioClip bossMusic;
+    [SerializeField] private AudioClip powerUpClip;
+    [SerializeField] private AudioClip bombClip;
 
     [Space]
     [Header("Variation")]
@@ -43,6 +45,15 @@ public class AudioManager : MonoBehaviour
     public void PlayPlayerHit()
     {
         PlaySfx(playerHitClip);
+    }
+    public void PlayPowerUp()
+    {
+        PlaySfx(powerUpClip);
+    }
+
+    public void PlayBomb()
+    {
+        PlaySfx(bombClip);
     }
     public void PlayBossMusic()
     {

@@ -20,6 +20,12 @@ public class Enemy : MonoBehaviour
     [SerializeField] private Color flashColor = Color.red;
     [SerializeField] private float flashTime = 0.08f;
 
+    [Space]
+    [Header("Drops")]
+    [SerializeField] private GameObject[] powerUpPrefabs;
+    // UE: Slider Range en los detalles de la variable
+    [SerializeField, Range(0f, 1f)] private float dropChance = 0.1f;
+
 
     // "protected" = privada, pero accesible desde las clases hijas
     protected Rigidbody2D rb2D;
@@ -82,6 +88,7 @@ public class Enemy : MonoBehaviour
         if (currentHealth <= 0)
         {
             GameManager.Instance.AddScore(scoreValue);
+            TryDropPowerUp();
             Die();
         }
         // Si sigue vivo, destello
@@ -124,5 +131,19 @@ public class Enemy : MonoBehaviour
     protected virtual void OnPlayerCollision()
     {
         Die();
+    }
+    private void TryDropPowerUp()
+    {
+        if (powerUpPrefabs.Length == 0)
+        {
+            return;
+        }
+
+        // UE: Random Bool with Weight
+        if (Random.value <= dropChance)
+        {
+            GameObject prefab = powerUpPrefabs[Random.Range(0, powerUpPrefabs.Length)];
+            Instantiate(prefab, transform.position, Quaternion.identity);
+        }
     }
 }

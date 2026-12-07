@@ -117,6 +117,12 @@ MonoBehaviour:
   explosionPrefab: {fileID: 5118081413998552053, guid: 3a705237c3cd4e94087fa5c63f921dec, type: 3}
   flashColor: {r: 1, g: 0, b: 0, a: 1}
   flashTime: 0.08
+  powerUpPrefabs:
+  - {fileID: 7338590992462972701, guid: dd54a1740dec2f94aae97e93386b7487, type: 3}
+  - {fileID: 9067963951218082520, guid: 789c7a4637219374181eaebac8db947b, type: 3}
+  - {fileID: 6222887692445354208, guid: 643f527eb0957774bb831a60c6827838, type: 3}
+  - {fileID: 8001139705396888538, guid: 0149b6928d8a480459c7bbc798c30865, type: 3}
+  dropChance: 0.15
   amplitude: 2
   frequency: 2
 --- !u!1 &7443591653279732017

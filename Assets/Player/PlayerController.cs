@@ -16,7 +16,6 @@ public class PlayerController : MonoBehaviour
     [Header("Input Actions")]
     [SerializeField] private InputActionReference move;
     [SerializeField] private InputActionReference shot;
-    [SerializeField] private InputActionReference bomb;
 
     [Space]
     [Header("Shot")]
@@ -24,12 +23,19 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Transform shotPosition;
     [SerializeField] private float fireRate = 0.2f;
 
+    [Space]
+    [Header("Weapon Levels")]
+    [SerializeField] private Transform leftShotPosition;
+    [SerializeField] private Transform rightShotPosition;
+    [SerializeField] private int maxWeaponLevel = 3;
+    [SerializeField] private float spreadAngle = 15f;
 
     private Rigidbody2D rb2D;    
     private Camera mainCamera;    
     private Vector2 rawMovement; 
     private bool isShooting;      
-    private float nextShotTime;   
+    private float nextShotTime;
+    private int weaponLevel = 1;
 
 
     // Awake: se ejecuta una sola vez al crear el objeto. 
@@ -45,7 +51,6 @@ public class PlayerController : MonoBehaviour
     {
         move.action.Enable();
         shot.action.Enable();
-        bomb.action.Enable();
 
         move.action.started += OnMove;
         move.action.performed += OnMove;
@@ -64,7 +69,6 @@ public class PlayerController : MonoBehaviour
 
         move.action.Disable();
         shot.action.Disable();
-        bomb.action.Disable();
         shot.action.started -= OnShot;
         shot.action.canceled -= OnShot;
     }
@@ -82,10 +86,43 @@ public class PlayerController : MonoBehaviour
         if (isShooting && Time.time >= nextShotTime)
         {
 
-            Instantiate(shotPrefab, shotPosition.position, Quaternion.identity);
+            Shoot();
             AudioManager.Instance.PlayShot();
             nextShotTime = Time.time + fireRate;
         }
+    }
+    // UE: Switch on Int
+    private void Shoot()
+    {
+        switch (weaponLevel)
+        {
+            case 1:
+                Instantiate(shotPrefab, shotPosition.position, Quaternion.identity);
+                break;
+
+            case 2:
+                Instantiate(shotPrefab, leftShotPosition.position, Quaternion.identity);
+                Instantiate(shotPrefab, rightShotPosition.position, Quaternion.identity);
+                break;
+
+            default:
+                // Nivel 3: centro recto y laterales abiertos
+                Instantiate(shotPrefab, shotPosition.position, Quaternion.identity);
+                Instantiate(shotPrefab, leftShotPosition.position, Quaternion.Euler(0f, 0f, spreadAngle));
+                Instantiate(shotPrefab, rightShotPosition.position, Quaternion.Euler(0f, 0f, -spreadAngle));
+                break;
+        }
+    }
+
+    // UE: nodos Min / Max
+    public void UpgradeWeapon()
+    {
+        weaponLevel = Mathf.Min(weaponLevel + 1, maxWeaponLevel);
+    }
+
+    public void DowngradeWeapon()
+    {
+        weaponLevel = Mathf.Max(weaponLevel - 1, 1);
     }
 
     private Vector2 ClampToScreen(Vector2 position)

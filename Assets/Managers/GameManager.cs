@@ -13,6 +13,7 @@ public class GameManager : MonoBehaviour
     // Textos de TextMeshPro de la interfaz.
     [SerializeField] private TextMeshProUGUI scoreText;
     [SerializeField] private TextMeshProUGUI livesText;
+    [SerializeField] private TextMeshProUGUI bombsText;
 
     [Space]
     [Header("Game Over")]
@@ -76,6 +77,10 @@ public class GameManager : MonoBehaviour
     public void UpdateLives(int lives)
     {
         livesText.text = "VIDAS: " + lives;
+    }
+    public void UpdateBombs(int bombs)
+    {
+        bombsText.text = "BOMBAS: " + bombs;
     }
 
     public void ShowBossBar(int maxHealth)

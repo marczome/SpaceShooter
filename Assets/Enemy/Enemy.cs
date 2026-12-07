@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 // Clase base de todos los enemigos. Los tipos especiales heredarán de ella.
 [RequireComponent(typeof(Rigidbody2D))]
@@ -12,18 +13,29 @@ public class Enemy : MonoBehaviour
     // Contador de enemigos vivos, compartido por todos
     public static int ActiveCount { get; private set; }
 
+    [Space]
+    [Header("Effects")]
+    [SerializeField] private GameObject explosionPrefab;
+    // Color del destello al recibir daño
+    [SerializeField] private Color flashColor = Color.red;
+    [SerializeField] private float flashTime = 0.08f;
 
 
     // "protected" = privada, pero accesible desde las clases hijas
     protected Rigidbody2D rb2D;
     protected int currentHealth;
-    private float bottomLimit;   
-
+    private float bottomLimit;
+    protected SpriteRenderer spriteRenderer;
+    protected Color baseColor;
 
     protected virtual void Awake()
     {
         rb2D = GetComponent<Rigidbody2D>();
         currentHealth = maxHealth;
+        // UE: Get Component by Class
+        spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        baseColor = spriteRenderer.color;
+
     }
 
     protected virtual void Start()
@@ -69,16 +81,29 @@ public class Enemy : MonoBehaviour
 
         if (currentHealth <= 0)
         {
-            // Avisamos al GameManager para que sume los puntos de este enemigo.
             GameManager.Instance.AddScore(scoreValue);
             Die();
+        }
+        // Si sigue vivo, destello
+        else
+        {
+            StartCoroutine(Flash());
         }
     }
 
     // Qué pasa al morir.
     protected virtual void Die()
     {
+        Instantiate(explosionPrefab, transform.position, Quaternion.identity);
+        AudioManager.Instance.PlayExplosion();
         Destroy(gameObject);
+    }
+
+    private IEnumerator Flash()
+    {
+        spriteRenderer.color = flashColor;
+        yield return new WaitForSeconds(flashTime);
+        spriteRenderer.color = baseColor;
     }
 
     private void OnTriggerEnter2D(Collider2D other)

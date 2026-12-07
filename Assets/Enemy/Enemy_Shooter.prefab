@@ -146,6 +146,9 @@ MonoBehaviour:
   speed: 2
   maxHealth: 2
   scoreValue: 200
+  explosionPrefab: {fileID: 5118081413998552053, guid: 3a705237c3cd4e94087fa5c63f921dec, type: 3}
+  flashColor: {r: 1, g: 0, b: 0, a: 1}
+  flashTime: 0.08
   shotPrefab: {fileID: 4682609142635914005, guid: 28df275aa3d71964cbdd678f546c4b7f, type: 3}
   shotPosition: {fileID: 4931674449698531717}
   fireRate: 1.5

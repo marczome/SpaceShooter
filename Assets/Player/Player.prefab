@@ -229,6 +229,7 @@ MonoBehaviour:
   invulnerabilityTime: 1.5
   blinkInterval: 0.1
   visuals: {fileID: 4019323875325728919}
+  explosionPrefab: {fileID: 5118081413998552053, guid: 3a705237c3cd4e94087fa5c63f921dec, type: 3}
 --- !u!1 &3409631894189257332
 GameObject:
   m_ObjectHideFlags: 0

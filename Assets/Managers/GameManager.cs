@@ -19,6 +19,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject gameOverPanel;
     [SerializeField] private TextMeshProUGUI finalScoreText;
     [SerializeField] private TextMeshProUGUI highScoreText;
+    [SerializeField] private float endDelay = 1.5f;
 
     [Space]
     [Header("Boss")]
@@ -96,22 +97,27 @@ public class GameManager : MonoBehaviour
 
     public void GameOver()
     {
-        // Para que no se ejecute dos veces
         if (isGameOver)
         {
             return;
         }
         isGameOver = true;
+        StartCoroutine(GameOverRoutine());
+    }
 
+    // Espera para que se vea la explosión antes del panel
+    private IEnumerator GameOverRoutine()
+    {
+        yield return new WaitForSeconds(endDelay);
+
+        AudioManager.Instance.PlayGameOver();
         int highScore = SaveHighScore();
         finalScoreText.text = "PUNTOS: " + score;
         highScoreText.text = "RÉCORD: " + highScore;
         gameOverPanel.SetActive(true);
-        // UE: Set Game Paused
         Time.timeScale = 0f;
     }
 
-    // Se llama al derrotar al jefe
     public void Victory()
     {
         if (isGameOver)
@@ -119,7 +125,14 @@ public class GameManager : MonoBehaviour
             return;
         }
         isGameOver = true;
+        StartCoroutine(VictoryRoutine());
+    }
 
+    private IEnumerator VictoryRoutine()
+    {
+        yield return new WaitForSeconds(endDelay);
+
+        AudioManager.Instance.PlayVictory();
         int highScore = SaveHighScore();
         victoryScoreText.text = "PUNTOS: " + score;
         victoryHighScoreText.text = "RÉCORD: " + highScore;

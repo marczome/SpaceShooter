@@ -73,6 +73,7 @@ public class WaveManager : MonoBehaviour
 
         // Jefe final
         yield return StartCoroutine(Announce("¡JEFE FINAL!"));
+        AudioManager.Instance.PlayBossMusic();
         Instantiate(bossPrefab, transform.position, Quaternion.identity);
         yield return StartCoroutine(WaitUntilNoEnemies());
 

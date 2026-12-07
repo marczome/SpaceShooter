@@ -15,6 +15,7 @@ public class PlayerHealth : MonoBehaviour
     [Header("References")]
     // Sprite de la nave (el hijo Visuals), para hacerlo parpadear.
     [SerializeField] private SpriteRenderer visuals;
+    [SerializeField] private GameObject explosionPrefab;
 
     private int currentLives;
     private bool isInvulnerable;
@@ -44,6 +45,8 @@ public class PlayerHealth : MonoBehaviour
 
         currentLives--;
         GameManager.Instance.UpdateLives(currentLives);
+        AudioManager.Instance.PlayPlayerHit();
+        CameraShake.Instance.Shake(0.2f, 0.15f);
 
         if (currentLives <= 0)
         {
@@ -75,6 +78,8 @@ public class PlayerHealth : MonoBehaviour
 
     private void Die()
     {
+        Instantiate(explosionPrefab, transform.position, Quaternion.identity);
+        AudioManager.Instance.PlayExplosion();
         GameManager.Instance.GameOver();
         // Desactivamos la nave: deja de verse, de moverse y de disparar.
         gameObject.SetActive(false);

@@ -23,7 +23,6 @@ public class Boss : Enemy
     [Space]
     [Header("Phase Two")]
     // componente Paper Sprite
-    [SerializeField] private SpriteRenderer visuals;
     [SerializeField] private Color phaseTwoColor = new Color(1f, 0.4f, 0.4f);
 
     private bool hasArrived;
@@ -154,14 +153,15 @@ public class Boss : Enemy
         if (!isPhaseTwo && currentHealth <= maxHealth / 2)
         {
             isPhaseTwo = true;
-            // UE: Set Sprite Color
-            visuals.color = phaseTwoColor;
+            baseColor = phaseTwoColor;
+            spriteRenderer.color = baseColor;
         }
     }
 
     protected override void Die()
     {
         GameManager.Instance.HideBossBar();
+        CameraShake.Instance.Shake(0.6f, 0.4f);
         base.Die();
     }
 

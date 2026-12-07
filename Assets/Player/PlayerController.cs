@@ -8,36 +8,31 @@ public class PlayerController : MonoBehaviour
 {
 
     [Header("Movement")]
-    // Velocidad de la nave
     [SerializeField] private float speed = 8f;
     // Margen respecto al borde de la pantalla para que la nave no quede cortada.
     [SerializeField] private float screenPadding = 0.5f;
 
     [Space]
     [Header("Input Actions")]
-    // Referencias a las acciones del asset PlayerControls (se asignan en el Inspector).
     [SerializeField] private InputActionReference move;
     [SerializeField] private InputActionReference shot;
     [SerializeField] private InputActionReference bomb;
 
     [Space]
     [Header("Shot")]
-    // Prefab del disparo
     [SerializeField] private GameObject shotPrefab;
-    // Punto desde el que sale el disparo
     [SerializeField] private Transform shotPosition;
-    // Segundos mínimos entre disparo y disparo
     [SerializeField] private float fireRate = 0.2f;
 
 
     private Rigidbody2D rb2D;    
     private Camera mainCamera;    
-    private Vector2 rawMovement;  // Dirección que marca el jugador
-    private bool isShooting;      // ¿Está el jugador manteniendo pulsado el botón de disparo?
-    private float nextShotTime;   // Momento a partir del cual puede volver a disparar.
+    private Vector2 rawMovement; 
+    private bool isShooting;      
+    private float nextShotTime;   
 
 
-    // Awake: se ejecuta una sola vez al crear el objeto. Aquí obtenemos las referencias.
+    // Awake: se ejecuta una sola vez al crear el objeto. 
     private void Awake()
     {
         rb2D = GetComponent<Rigidbody2D>();
@@ -76,35 +71,29 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        // Nueva posición = posición actual + dirección * velocidad * tiempo 
         Vector2 targetPosition = rb2D.position + rawMovement * speed * Time.fixedDeltaTime;
 
-        // Movemos el Rigidbody a esa posición
         rb2D.MovePosition(ClampToScreen(targetPosition));
     }
 
-    // Update: se ejecuta una vez por frame. Aquí gestionamos el disparo
+    // Update: se ejecuta una vez por frame
     private void Update()
     {
-        // Si mantiene pulsado y ya ha pasado el tiempo de cadencia...
         if (isShooting && Time.time >= nextShotTime)
         {
-            // Instantiate crea una copia del prefab en la posición indicada.
-            Instantiate(shotPrefab, shotPosition.position, Quaternion.identity);
 
+            Instantiate(shotPrefab, shotPosition.position, Quaternion.identity);
+            AudioManager.Instance.PlayShot();
             nextShotTime = Time.time + fireRate;
         }
     }
 
-    // Recibe una posición y la devuelve "recortada" para que no salga de lo que ve la cámara.
     private Vector2 ClampToScreen(Vector2 position)
     {
-        // orthographicSize es la mitad del alto visible; el ancho depende de la proporción (16:9).
         float halfHeight = mainCamera.orthographicSize;
         float halfWidth = halfHeight * mainCamera.aspect;
         Vector2 cameraCenter = mainCamera.transform.position;
 
-        // Mathf.Clamp(valor, mínimo, máximo) deja el valor dentro del rango.
         position.x = Mathf.Clamp(position.x,
             cameraCenter.x - halfWidth + screenPadding,
             cameraCenter.x + halfWidth - screenPadding);
@@ -116,14 +105,11 @@ public class PlayerController : MonoBehaviour
         return position;
     }
 
-    // Se llama cada vez que cambia la acción Move.
     private void OnMove(InputAction.CallbackContext ctx)
     {
         rawMovement = ctx.ReadValue<Vector2>();
     }
 
-    // Se llama al pulsar (started) y al soltar (canceled) el botón de disparo.
-    // ReadValueAsButton devuelve true mientras esté pulsado y false al soltarlo.
     private void OnShot(InputAction.CallbackContext ctx)
     {
         isShooting = ctx.ReadValueAsButton();

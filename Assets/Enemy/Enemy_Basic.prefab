@@ -114,6 +114,9 @@ MonoBehaviour:
   speed: 3
   maxHealth: 1
   scoreValue: 100
+  explosionPrefab: {fileID: 5118081413998552053, guid: 3a705237c3cd4e94087fa5c63f921dec, type: 3}
+  flashColor: {r: 1, g: 0, b: 0, a: 1}
+  flashTime: 0.08
 --- !u!1 &7443591653279732017
 GameObject:
   m_ObjectHideFlags: 0

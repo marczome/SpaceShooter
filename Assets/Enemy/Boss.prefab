@@ -201,6 +201,9 @@ MonoBehaviour:
   speed: 2
   maxHealth: 40
   scoreValue: 5000
+  explosionPrefab: {fileID: 2339471849117878592, guid: 4d323c8a0c5483d4e8ec1b9a7bb562e9, type: 3}
+  flashColor: {r: 1, g: 0, b: 0, a: 1}
+  flashTime: 0.08
   stopY: 3.2
   horizontalRange: 6
   shotPrefab: {fileID: 4682609142635914005, guid: 28df275aa3d71964cbdd678f546c4b7f, type: 3}
@@ -209,7 +212,6 @@ MonoBehaviour:
   fanShots: 5
   fanAngle: 60
   circleShots: 12
-  visuals: {fileID: 1959368430690111937}
   phaseTwoColor: {r: 1, g: 0.4, b: 0.4, a: 1}
 --- !u!70 &344926177688665915
 CapsuleCollider2D:

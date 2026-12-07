@@ -2,12 +2,11 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections;
+using UnityEngine.UI;
 
 // Controla el estado de la partida: puntuación, HUD y fin de partida.
 public class GameManager : MonoBehaviour
 {
-    // Patrón Singleton: una única instancia accesible desde cualquier script
-    // escribiendo GameManager.Instance. "private set" impide que otros la cambien.
     public static GameManager Instance { get; private set; }
 
     [Header("HUD")]
@@ -20,6 +19,17 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject gameOverPanel;
     [SerializeField] private TextMeshProUGUI finalScoreText;
     [SerializeField] private TextMeshProUGUI highScoreText;
+
+    [Space]
+    [Header("Boss")]
+    // Slider usado como barra de vida
+    [SerializeField] private Slider bossHealthBar;
+
+    [Space]
+    [Header("Victory")]
+    [SerializeField] private GameObject victoryPanel;
+    [SerializeField] private TextMeshProUGUI victoryScoreText;
+    [SerializeField] private TextMeshProUGUI victoryHighScoreText;
 
     // const: valor fijo que nunca cambia. Es la "clave" con la que se guarda el récord.
     private const string HighScoreKey = "HighScore";
@@ -43,9 +53,10 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        // SetActive(false) oculta el objeto (y todos sus hijos).
         gameOverPanel.SetActive(false);
         UpdateScoreText();
+        bossHealthBar.gameObject.SetActive(false);
+        victoryPanel.SetActive(false);
     }
 
     // Lo llaman los enemigos al ser destruidos por el jugador.
@@ -66,12 +77,59 @@ public class GameManager : MonoBehaviour
         livesText.text = "VIDAS: " + lives;
     }
 
+    public void ShowBossBar(int maxHealth)
+    {
+        bossHealthBar.maxValue = maxHealth;
+        bossHealthBar.value = maxHealth;
+        bossHealthBar.gameObject.SetActive(true);
+    }
+
+    public void UpdateBossBar(int currentHealth)
+    {
+        bossHealthBar.value = currentHealth;
+    }
+
+    public void HideBossBar()
+    {
+        bossHealthBar.gameObject.SetActive(false);
+    }
+
     public void GameOver()
     {
+        // Para que no se ejecute dos veces
+        if (isGameOver)
+        {
+            return;
+        }
         isGameOver = true;
 
-        // PlayerPrefs guarda datos en el ordenador aunque se cierre el juego.
-        // GetInt devuelve el valor guardado, o 0 si todavía no existe.
+        int highScore = SaveHighScore();
+        finalScoreText.text = "PUNTOS: " + score;
+        highScoreText.text = "RÉCORD: " + highScore;
+        gameOverPanel.SetActive(true);
+        // UE: Set Game Paused
+        Time.timeScale = 0f;
+    }
+
+    // Se llama al derrotar al jefe
+    public void Victory()
+    {
+        if (isGameOver)
+        {
+            return;
+        }
+        isGameOver = true;
+
+        int highScore = SaveHighScore();
+        victoryScoreText.text = "PUNTOS: " + score;
+        victoryHighScoreText.text = "RÉCORD: " + highScore;
+        victoryPanel.SetActive(true);
+        Time.timeScale = 0f;
+    }
+
+    // Save Game to Slot / Load Game from Slot
+    private int SaveHighScore()
+    {
         int highScore = PlayerPrefs.GetInt(HighScoreKey, 0);
         if (score > highScore)
         {
@@ -79,19 +137,11 @@ public class GameManager : MonoBehaviour
             PlayerPrefs.SetInt(HighScoreKey, highScore);
             PlayerPrefs.Save();
         }
-
-        finalScoreText.text = "PUNTOS: " + score;
-        highScoreText.text = "RÉCORD: " + highScore;
-        gameOverPanel.SetActive(true);
-
-        // timeScale = 0 congela el juego: movimientos, físicas y WaitForSeconds se paran.
-        Time.timeScale = 0f;
+        return highScore;
     }
 
-    // Lo llama el botón "REINTENTAR" desde su evento OnClick.
     public void RestartGame()
     {
-        // No recargamos en el mismo frame del clic: dejamos que la UI termine de procesarlo.
         StartCoroutine(RestartNextFrame());
     }
 

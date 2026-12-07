@@ -6,18 +6,18 @@ public class Enemy : MonoBehaviour
 {
 
     [Header("Stats")]
-    // Velocidad de descenso en unidades por segundo.
     [SerializeField] protected float speed = 3f;
-    // Impactos que aguanta antes de morir.
     [SerializeField] protected int maxHealth = 1;
-    // Puntos que da al jugador al ser destruido (los usaremos con el marcador).
     [SerializeField] protected int scoreValue = 100;
+    // Contador de enemigos vivos, compartido por todos
+    public static int ActiveCount { get; private set; }
+
 
 
     // "protected" = privada, pero accesible desde las clases hijas
     protected Rigidbody2D rb2D;
     protected int currentHealth;
-    private float bottomLimit;   // Altura por debajo de la cual el enemigo ya no se ve.
+    private float bottomLimit;   
 
 
     protected virtual void Awake()
@@ -28,9 +28,19 @@ public class Enemy : MonoBehaviour
 
     protected virtual void Start()
     {
-        // Calculamos el borde inferior de la cámara
+        // Calculo el borde inferior de la cámara
         Camera mainCamera = Camera.main;
         bottomLimit = mainCamera.transform.position.y - mainCamera.orthographicSize - 1f;
+    }
+
+    private void OnEnable()
+    {
+        ActiveCount++;
+    }
+
+    private void OnDisable()
+    {
+        ActiveCount--;
     }
 
     protected virtual void FixedUpdate()
@@ -44,7 +54,7 @@ public class Enemy : MonoBehaviour
         }
     }
 
-    // Movimiento por defecto (basico para este enemigo)
+    // Movimiento por defecto 
     protected virtual void Move()
     {
         Vector2 targetPosition = rb2D.position + Vector2.down * speed * Time.fixedDeltaTime;
@@ -52,7 +62,8 @@ public class Enemy : MonoBehaviour
     }
 
     // Método público: otros objetos (disparos, bomba...) pueden hacerle daño.
-    public void TakeDamage(int amount)
+    // virtual para que el jefe pueda ampliarlo
+    public virtual void TakeDamage(int amount)
     {
         currentHealth -= amount;
 
@@ -64,13 +75,12 @@ public class Enemy : MonoBehaviour
         }
     }
 
-    // Qué pasa al morir. Más adelante añadiremos explosión, sonido y puntos.
+    // Qué pasa al morir.
     protected virtual void Die()
     {
         Destroy(gameObject);
     }
 
-    // Cada objeto gestiona lo suyo: el enemigo decide qué le pasa al ser tocado.
     private void OnTriggerEnter2D(Collider2D other)
     {
         // Le alcanza un disparo del jugador: recibe 1 de daño.
@@ -78,10 +88,16 @@ public class Enemy : MonoBehaviour
         {
             TakeDamage(1);
         }
-        // Choca contra el jugador: el enemigo se destruye
+        // Choca contra el jugador
         else if (other.CompareTag("Player"))
         {
-            Die();
+            OnPlayerCollision();
         }
+    }
+
+    // Al chocar con el jugador muere. El jefe lo cambia
+    protected virtual void OnPlayerCollision()
+    {
+        Die();
     }
 }

@@ -67,7 +67,7 @@ public class PlayerBomb : MonoBehaviour
 
         // Daña a todos los enemigos
         // UE: Get All Actors of Class
-        Enemy[] enemies = FindObjectsByType<Enemy>(FindObjectsSortMode.None);
+        Enemy[] enemies = FindObjectsByType<Enemy>();
         foreach (Enemy enemy in enemies)
         {
             enemy.TakeDamage(bombDamage);

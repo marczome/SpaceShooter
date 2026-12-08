@@ -8,6 +8,8 @@ using UnityEngine.UI;
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
+    // public: el menú también la usa para leer el récord
+    public const string HighScoreKey = "HighScore";
 
     [Header("HUD")]
     // Textos de TextMeshPro de la interfaz.
@@ -33,11 +35,10 @@ public class GameManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI victoryScoreText;
     [SerializeField] private TextMeshProUGUI victoryHighScoreText;
 
-    // const: valor fijo que nunca cambia. Es la "clave" con la que se guarda el récord.
-    private const string HighScoreKey = "HighScore";
-
     private int score;
     private bool isGameOver;
+    // UE: como una función Pure que devuelve un booleano
+    public bool IsGameOver => isGameOver;
 
     private void Awake()
     {
@@ -160,15 +161,12 @@ public class GameManager : MonoBehaviour
 
     public void RestartGame()
     {
-        StartCoroutine(RestartNextFrame());
+        SceneFader.Instance.FadeToScene(SceneManager.GetActiveScene().name);
     }
 
-    private IEnumerator RestartNextFrame()
+    public void GoToMenu()
     {
-        // yield return null = esperar hasta el siguiente frame.
-        // (WaitForSeconds no serviría: con timeScale = 0 el tiempo de juego está parado).
-        yield return null;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        SceneFader.Instance.FadeToScene("MainMenu");
     }
 
     private void UpdateScoreText()

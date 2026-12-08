@@ -83,6 +83,10 @@ public class PlayerController : MonoBehaviour
     // Update: se ejecuta una vez por frame
     private void Update()
     {
+        if (Time.timeScale == 0f)
+        {
+            return;
+        }
         if (isShooting && Time.time >= nextShotTime)
         {
 

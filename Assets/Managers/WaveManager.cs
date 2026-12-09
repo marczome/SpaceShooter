@@ -43,6 +43,7 @@ public class WaveManager : MonoBehaviour
     [SerializeField] private float startDelay = 1f;
     [SerializeField] private float announceTime = 2f;
     [SerializeField] private float timeBetweenWaves = 2f;
+    [SerializeField] private float popTime = 0.3f;
 
     private void Start()
     {
@@ -110,16 +111,28 @@ public class WaveManager : MonoBehaviour
         Instantiate(prefab, spawnPosition, Quaternion.identity);
     }
 
-    // Muestra un texto unos segundos y lo oculta
     private IEnumerator Announce(string message)
     {
         waveText.text = message;
         waveText.gameObject.SetActive(true);
+
+        // UE: Widget Animation (escala + opacidad)
+        float elapsed = 0f;
+        while (elapsed < popTime)
+        {
+            elapsed += Time.deltaTime;
+            float t = elapsed / popTime;
+            waveText.transform.localScale = Vector3.one * Mathf.Lerp(2f, 1f, t);
+            waveText.alpha = t;
+            yield return null;
+        }
+        waveText.transform.localScale = Vector3.one;
+        waveText.alpha = 1f;
+
         yield return new WaitForSeconds(announceTime);
         waveText.gameObject.SetActive(false);
     }
 
-    // Draw Debug Box
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.yellow;

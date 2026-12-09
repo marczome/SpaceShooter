@@ -108,6 +108,7 @@ public class Boss : Enemy
     private void ShootFan()
     {
         float step = fanAngle / (fanShots - 1);
+        AudioManager.Instance.PlayBossShot();
 
         for (int i = 0; i < fanShots; i++)
         {
@@ -121,6 +122,7 @@ public class Boss : Enemy
     private void ShootCircle()
     {
         float step = 360f / circleShots;
+        AudioManager.Instance.PlayBossShot();
 
         for (int i = 0; i < circleShots; i++)
         {
@@ -140,6 +142,7 @@ public class Boss : Enemy
         // Find Look at Rotation
         Vector2 direction = player.position - shotPosition.position;
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f;
+        AudioManager.Instance.PlayBossShot();
         Instantiate(shotPrefab, shotPosition.position, Quaternion.Euler(0f, 0f, angle));
     }
 

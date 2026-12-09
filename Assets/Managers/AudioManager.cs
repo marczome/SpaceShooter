@@ -21,6 +21,9 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip bossMusic;
     [SerializeField] private AudioClip powerUpClip;
     [SerializeField] private AudioClip bombClip;
+    [SerializeField] private AudioClip enemyShotClip;
+    [SerializeField] private AudioClip bossShotClip;
+    [SerializeField, Range(0f, 1f)] private float enemyShotVolume = 0.4f;
 
     [Space]
     [Header("Variation")]
@@ -35,6 +38,15 @@ public class AudioManager : MonoBehaviour
     public void PlayShot()
     {
         PlaySfx(shotClip);
+    }
+    public void PlayEnemyShot()
+    {
+        PlaySfx(enemyShotClip, enemyShotVolume);
+    }
+
+    public void PlayBossShot()
+    {
+        PlaySfx(bossShotClip, enemyShotVolume);
     }
 
     public void PlayExplosion()
@@ -82,14 +94,13 @@ public class AudioManager : MonoBehaviour
         PlaySfx(victoryClip);
     }
 
-    private void PlaySfx(AudioClip clip)
+    private void PlaySfx(AudioClip clip, float volume = 1f)
     {
-        // Si no hay sonido asignado, no hace nada
         if (clip == null)
         {
             return;
         }
         sfxSource.pitch = Random.Range(1f - pitchVariation, 1f + pitchVariation);
-        sfxSource.PlayOneShot(clip);
+        sfxSource.PlayOneShot(clip, volume);
     }
 }

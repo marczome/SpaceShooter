@@ -14,8 +14,8 @@ public class GameManager : MonoBehaviour
     [Header("HUD")]
     // Textos de TextMeshPro de la interfaz.
     [SerializeField] private TextMeshProUGUI scoreText;
-    [SerializeField] private TextMeshProUGUI livesText;
-    [SerializeField] private TextMeshProUGUI bombsText;
+    [SerializeField] private GameObject[] lifeIcons;
+    [SerializeField] private GameObject[] bombIcons;
 
     [Space]
     [Header("Game Over")]
@@ -77,12 +77,23 @@ public class GameManager : MonoBehaviour
     // Lo llama el jugador cada vez que cambian sus vidas.
     public void UpdateLives(int lives)
     {
-        livesText.text = "VIDAS: " + lives;
+        ShowIcons(lifeIcons, lives);
     }
+
     public void UpdateBombs(int bombs)
     {
-        bombsText.text = "BOMBAS: " + bombs;
+        ShowIcons(bombIcons, bombs);
     }
+
+    private void ShowIcons(GameObject[] icons, int amount)
+    {
+        for (int i = 0; i < icons.Length; i++)
+        {
+            icons[i].SetActive(i < amount);
+        }
+    }
+
+
 
     public void ShowBossBar(int maxHealth)
     {
